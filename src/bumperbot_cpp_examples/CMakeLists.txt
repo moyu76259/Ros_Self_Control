@@ -24,6 +24,14 @@ ament_target_dependencies(simple_subscriber rclcpp std_msgs)
 add_executable(simple_parameter src/simple_parameter.cpp)
 ament_target_dependencies(simple_parameter rclcpp rcl_interfaces)
 
+if(APPLE)
+  # RoboStack 的 ROS 消息类型库在 macOS 上引用 Python C API。
+  find_package(Python3 REQUIRED COMPONENTS Development)
+  target_link_libraries(simple_publisher Python3::Python)
+  target_link_libraries(simple_subscriber Python3::Python)
+  target_link_libraries(simple_parameter Python3::Python)
+endif()
+
 
 #安装
 install(TARGETS

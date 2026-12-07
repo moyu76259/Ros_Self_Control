@@ -1,0 +1,23 @@
+#控制器管理
+controller_manager:
+  ros__parameters:
+    #控制器更新频率
+    update_rate: 100
+    #使用仿真时间
+    use_sim_time: true
+
+    #关节状态广播
+    joint_state_broadcaster:
+      type: joint_state_broadcaster/JointStateBroadcaster
+
+    #双轮速度控制
+    simple_velocity_controller:
+      type: velocity_controllers/JointGroupVelocityController
+
+#速度控制器参数
+simple_velocity_controller:
+  ros__parameters:
+    #控制左右驱动轮
+    joints:
+      - wheel_left_joint
+      - wheel_right_joint

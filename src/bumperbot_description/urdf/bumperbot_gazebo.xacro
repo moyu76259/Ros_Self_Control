@@ -61,8 +61,8 @@
     <!-- Gazebo控制插件 -->
     <gazebo>
         <plugin filename="gz_ros2_control-system" name="gz_ros2_control::GazeboSimROS2ControlPlugin">
-            <!-- 控制器参数 -->
-            <parameters></parameters>
+            <!-- 加载控制器配置 -->
+            <parameters>$(find bumperbot_controller)/config/bumperbot_controllers.yaml</parameters>
         </plugin>
     </gazebo>
 </robot>
