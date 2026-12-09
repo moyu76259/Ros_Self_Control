@@ -10,6 +10,14 @@ find_package(ament_cmake REQUIRED)
 find_package(rclcpp REQUIRED)
 find_package(std_msgs REQUIRED)
 find_package(rcl_interfaces REQUIRED)
+find_package(turtlesim REQUIRED)
+
+include_directories(include)
+
+if(APPLE)
+  find_package(Python3 REQUIRED COMPONENTS Development)
+  link_libraries(Python3::Python)
+endif()
 
 #publisher
 #编译为可执行文件 #构建系统声明
@@ -24,13 +32,17 @@ ament_target_dependencies(simple_subscriber rclcpp std_msgs)
 add_executable(simple_parameter src/simple_parameter.cpp)
 ament_target_dependencies(simple_parameter rclcpp rcl_interfaces)
 
-if(APPLE)
-  # RoboStack 的 ROS 消息类型库在 macOS 上引用 Python C API。
-  find_package(Python3 REQUIRED COMPONENTS Development)
-  target_link_libraries(simple_publisher Python3::Python)
-  target_link_libraries(simple_subscriber Python3::Python)
-  target_link_libraries(simple_parameter Python3::Python)
-endif()
+#生成运动学可执行程序并配置依赖
+add_executable(simple_turtlesim_kinematics src/simple_turtlesim_kinematics.cpp)
+ament_target_dependencies(simple_turtlesim_kinematics rclcpp turtlesim)
+
+#安装头文件目录
+install(
+  DIRECTORY include
+  DESTINATION include
+)
+
+
 
 
 #安装
@@ -38,6 +50,7 @@ install(TARGETS
   simple_publisher
   simple_subscriber
   simple_parameter
+  simple_turtlesim_kinematics
   DESTINATION lib/${PROJECT_NAME}
 )
 
